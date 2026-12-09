@@ -1,0 +1,23 @@
+---
+Language: Cpp
+BasedOnStyle: LLVM
+
+# 2-space indentation and no hard tabs
+IndentWidth: 2
+TabWidth: 2
+UseTab: Never
+
+# Modern C++20 & readability defaults
+Standard: c++20
+ColumnLimit: 100
+PointerAlignment: Left
+ReferenceAlignment: Left
+NamespaceIndentation: None
+AllowShortFunctionsOnASingleLine: Empty
+AllowShortIfStatementsOnASingleLine: Never
+AllowShortLoopsOnASingleLine: false
+BinPackArguments: false
+BinPackParameters: false
+IncludeBlocks: Regroup
+SortIncludes: CaseSensitive
+---
