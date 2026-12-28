@@ -4,14 +4,19 @@
 #include <vector>
 #include <cstdint>
 
+#define LOG_DEBUG std::cout<<"[UGC_2D_LIB][d]"
+#define LOG_INFO std::cout<<"[UGC_2D_LIB][i]"
+#define LOG_ERROR std::cout<<"[UGC_2D_LIB][e]"
+
 namespace ugc_2d{
 
   enum ALG{STD, OMP, CUDA};
 
   struct piece {
-    uint32_t h;
-    uint32_t w;
+    uint32_t y;
+    uint32_t x;
     uint32_t cost;
+    uint32_t max_instance;
   };
 
   struct cut {
@@ -22,13 +27,15 @@ namespace ugc_2d{
     public:
       explicit UCG_2D_Lib(const std::string& _ugc_file_path, ALG _alg);
       explicit UCG_2D_Lib(const std::vector<piece>& _cuts,
-                          unsigned int _master_w, unsigned int _master_h,
+                          uint32_t _master_w, uint32_t _master_h,
                           ALG _alg);
-      std::vector<cut> execute();
-      std::vector<cut> execute(unsigned int _master_w, unsigned int _master_h);
+
+      int32_t execute(std::vector<cut>& _res_cuts);
+      int32_t execute(std::vector<cut>& _res_cut, uint32_t _master_w, uint32_t _master_h);
 
     private:
-      void read_ugc_file();
+      void parse_gc_file(const std::string& _file_path);
+
       void std_UGC_2D();
       void omp_UGC_2D();
       void cuda_UGC_2D();
@@ -36,10 +43,10 @@ namespace ugc_2d{
 
 
     private:
-      uint32_t m_master_W;
-      uint32_t m_master_H;
-      uint32_t m_cut_W;
-      uint32_t m_cut_H;
+      uint32_t m_master_W = 0;
+      uint32_t m_master_H = 0;
+      uint32_t m_cut_W = 0;
+      uint32_t m_cut_H = 0;
       std::vector<uint32_t> m_y_cuts;
       std::vector<uint32_t> m_w_cuts;
       std::vector<uint32_t> m_master;
