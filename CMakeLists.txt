@@ -21,7 +21,7 @@ set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 add_library(ugc_2d_lib
             SHARED
         src/UGC_2D.cpp
-        tests/dev/main.cpp
+        src/algorithms.cpp
 )
 
 #add_library(my_lib::my_lib ALIAS my_lib)
