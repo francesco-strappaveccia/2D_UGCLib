@@ -20,8 +20,8 @@ else()
     target_compile_options(dev_test PRIVATE -Wall -Wextra -Wpedantic)
 endif()
 
-add_test(
-        NAME dev_test
-        COMMAND dev_test
-)
+#add_test(
+#        NAME dev_test
+#        COMMAND dev_test
+#)
 

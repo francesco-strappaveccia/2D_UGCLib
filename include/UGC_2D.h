@@ -10,7 +10,7 @@
 
 namespace ugc_2d{
 
-  enum ALG{STD, OMP, CUDA};
+  enum class ALG{STD, OMP, CUDA};
 
   struct piece {
     uint32_t y;

@@ -1,6 +1,8 @@
 #include "UGC_2D.h"
-#include <iostream>
+
 #include <fstream>
+#include <iostream>
+#include <math.h>
 #include <sstream>
 
 namespace ugc_2d{
@@ -8,9 +10,18 @@ namespace ugc_2d{
 UCG_2D_Lib::UCG_2D_Lib(const std::string& _ugc_file_path, ALG _alg):
   m_ugc_data_file(_ugc_file_path) {
 
-  LOG_INFO << "Reading .gc file: "<<m_ugc_data_file;
+  LOG_INFO << "Reading .gc file: "<<m_ugc_data_file<<std::endl;
 
   parse_gc_file(m_ugc_data_file);
+
+  ALG alg = _alg;
+  switch (alg) {
+  case ALG::STD: LOG_INFO<<"USING STANDARD UGC ALGORITHM"<<std::endl; break;
+  case ALG::CUDA: LOG_INFO<<"USING CUDA UGC ALGORITHM"<<std::endl; break;
+  case ALG::OMP: LOG_INFO<<"USING MULTITHREAD UGC ALGORITHM"<<std::endl; break;
+  default: LOG_ERROR<<"ALGORITHM NOT AVAILABLE"<<std::endl;
+  }
+
 }
 
 UCG_2D_Lib::UCG_2D_Lib(const std::vector<piece>& _cuts,

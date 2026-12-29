@@ -2,8 +2,11 @@
 #include <iostream>
 
 int main() {
-  std::cout<<"Prova"<<std::endl;
 
-  ugc_2d::UCG_2D_Lib test;
+  auto test_path = "../../../tests/test_sets/gcut/gcut1.gc";
+  ugc_2d::UCG_2D_Lib test_read(test_path, ugc_2d::ALG::STD);
+
+
+
 
 }
